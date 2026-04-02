@@ -15,3 +15,7 @@ make build-x86_64
 ## Emulate
 
 qemu-system-x86_64 -cdrom dist/x86_64/kernel.iso
+
+## Clean
+
+rm -rf build/ dist/

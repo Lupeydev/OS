@@ -25,6 +25,10 @@ void clear_row(size_t row) {
 }
 
 void print_clear() {
+
+    row = 0;
+    col = 0;
+    
     for (size_t i = 0; i < NUM_ROWS; i++) {
         clear_row(i);
     }
@@ -45,7 +49,7 @@ void print_newline() {
         }
     }
 
-    clear_row(NUM_COLS - 1);
+    clear_row(NUM_ROWS - 1);
 }
 
 void print_char(char character) {
@@ -54,7 +58,18 @@ void print_char(char character) {
         return;
     }
 
-    if (col > NUM_COLS) {
+    if (character == '\b') {
+        if (col > 0) {
+            col--; 
+            buffer[col + NUM_COLS * row] = (struct Char) {
+                character: ' ',
+                color: color,
+            };
+        }
+        return;
+    }
+
+    if (col >= NUM_COLS) {
         print_newline();
     }
 
