@@ -53,12 +53,11 @@ void kernel_main() {
                     } else if (is_command("hello")) {
                         print_str("Hello World!\n");
                       else if (is_command("cow")) {
-                        print_str("\|/          (__)    
-     `\------(oo)
-       ||    (__)
-       ||w--||     \|/
-   \|/
-")
+                        print_str("\|/  (__)  ")  
+                        print_str("`\------(oo)")
+                        print_str("||    (__)")
+                        print_str("||w--||\|/")
+                        print_str("\|/")
                       }
                     } else if (is_command("help")) {
                         print_str("Commands: clear, hello, help, reboot\n");
